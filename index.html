@@ -1,0 +1,237 @@
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sheak.github.io/vid2/">
+<meta property="og:title" content="إزالة العلامات المائية من الفيديو - AI Watermark Remover">
+<meta property="og:description"
+    content="أداة احترافية لإزالة العلامات المائية من الفيديوهات بجودة عالية وبدون تثبيت. تعمل بالكامل في المتصفح.">
+<meta property="og:image" content="https://via.placeholder.com/1200x630?text=AI+Watermark+Remover">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://sheak.github.io/vid2/">
+<meta property="twitter:title" content="إزالة العلامات المائية من الفيديو - AI Watermark Remover">
+<meta property="twitter:description"
+    content="أداة احترافية لإزالة العلامات المائية من الفيديوهات بجودة عالية وبدون تثبيت. تعمل بالكامل في المتصفح.">
+<meta property="twitter:image" content="https://via.placeholder.com/1200x630?text=AI+Watermark+Remover">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h1>AI Watermark Remover</h1>
+                </div>
+                <p class="tagline">إزالة احترافية للعلامات المائية بتقنية الذكاء الاصطناعي</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h2>اسحب الفيديو هنا أو انقر للرفع</h2>
+                    <p>يدعم MP4, AVI, MOV, WebM - حتى 500 ميجابايت</p>
+                    <input type="file" id="videoInput" accept="video/*" hidden>
+                    <button class="btn-primary" id="uploadBtn">اختر الفيديو</button>
+                </div>
+            </section>
+
+            <!-- Video Editor Section -->
+            <section class="editor-section hidden" id="editorSection">
+                <div class="editor-container">
+                    <!-- Video Preview -->
+                    <div class="video-panel">
+                        <div class="video-wrapper" id="videoWrapper">
+                            <video id="videoPreview" controls></video>
+                            <canvas id="selectionCanvas"></canvas>
+                            <div class="selection-box hidden" id="selectionBox"></div>
+                        </div>
+
+                        <div class="video-controls">
+                            <button class="control-btn" id="playPauseBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </button>
+                            <div class="timeline-container">
+                                <input type="range" id="timeline" min="0" max="100" value="0" step="0.1">
+                                <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Control Panel -->
+                    <div class="control-panel">
+                        <h3>إعدادات الإزالة</h3>
+
+                        <!-- Mode Selection -->
+                        <div class="control-group">
+                            <label>طريقة الإزالة</label>
+                            <div class="mode-buttons">
+                                <button class="mode-btn active" data-mode="manual">يدوي</button>
+                                <button class="mode-btn" data-mode="auto">تلقائي</button>
+                                <button class="mode-btn" data-mode="smart">ذكي</button>
+                            </div>
+                        </div>
+
+                        <!-- Manual Selection Instructions -->
+                        <div class="control-group" id="manualInstructions">
+                            <label>تحديد منطقة العلامة المائية</label>
+                            <p class="instruction-text">انقر واسحب على الفيديو لتحديد منطقة العلامة المائية</p>
+                            <button class="btn-secondary" id="clearSelection">مسح التحديد</button>
+                        </div>
+
+                        <!-- Removal Method -->
+                        <div class="control-group">
+                            <label>طريقة المعالجة</label>
+                            <select id="removalMethod" class="select-input">
+                                <option value="delogo">Delogo (موصى به)</option>
+                                <option value="blur">Blur</option>
+                                <option value="pixelate">Pixelate</option>
+                                <option value="cover">تغطية بلون</option>
+                            </select>
+                        </div>
+
+                        <!-- Color Picker (for cover method) -->
+                        <div class="control-group hidden" id="colorPickerGroup">
+                            <label>اختر اللون</label>
+                            <div class="color-picker-container">
+                                <input type="color" id="coverColor" value="#000000">
+                                <div class="color-palette">
+                                    <div class="color-swatch" style="background: #000000" data-color="#000000"></div>
+                                    <div class="color-swatch" style="background: #FFFFFF" data-color="#FFFFFF"></div>
+                                    <div class="color-swatch" style="background: #FF0000" data-color="#FF0000"></div>
+                                    <div class="color-swatch" style="background: #00FF00" data-color="#00FF00"></div>
+                                    <div class="color-swatch" style="background: #0000FF" data-color="#0000FF"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quality Settings -->
+                        <div class="control-group">
+                            <label>جودة الإخراج</label>
+                            <select id="qualitySelect" class="select-input">
+                                <option value="high">عالية (الأصلية)</option>
+                                <option value="medium">متوسطة</option>
+                                <option value="low" selected>منخفضة (أسرع 3-4 مرات) ⚡</option>
+                            </select>
+                            <p class="instruction-text" style="font-size: 0.85rem; margin-top: 8px; color: #a0a0a0;">
+                                💡 نصيحة: "منخفضة" موصى بها - أسرع 3-4 مرات مع جودة جيدة
+                            </p>
+                        </div>
+
+                        <!-- Download Options (NEW) -->
+                        <div class="control-group">
+                            <label>خيارات التحميل</label>
+                            <button class="btn-secondary" id="chooseFolderBtn"
+                                title="اختر المجلد الذي تريد حفظ الفيديو فيه">
+                                📁 اختيار مجلد الحفظ
+                            </button>
+                            <p class="selected-folder" id="selectedFolder">
+                                💾 المجلد الافتراضي: Downloads
+                            </p>
+                        </div>
+
+                        <!-- Process Button -->
+                        <button class="btn-process" id="processBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            معالجة الفيديو
+                        </button>
+
+                        <!-- Progress -->
+                        <div class="progress-container hidden" id="progressContainer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-text" id="progressText">جاري المعالجة...</p>
+                        </div>
+
+                        <!-- Download Section (NEW) -->
+                        <div class="download-section hidden" id="downloadSection">
+                            <div class="download-info">
+                                <p class="download-success">✅ تم إكمال المعالجة بنجاح!</p>
+                                <p class="file-path" id="filePath"></p>
+                                <button class="btn-copy" id="copyPathBtn" title="نسخ المسار الكامل للملف">
+                                    📋 نسخ المسار
+                                </button>
+                            </div>
+                            <button class="btn-download" id="downloadBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                تحميل الفيديو
+                            </button>
+                            <p class="download-help">
+                                💡 للوصول للملف: اضغط <kbd>Windows + E</kbd> ثم الصق المسار المنسوخ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <h2>لماذا تختار أداتنا؟</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>خصوصية تامة</h3>
+                        <p>المعالجة تتم محلياً على جهازك - لا يتم رفع الفيديوهات إلى الخوادم</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>سرعة محسّنة</h3>
+                        <p>معالجة محسّنة مع خيار السرعة الفائقة (أسرع 3-4 مرات)</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>دقة عالية</h3>
+                        <p>إزالة احترافية للعلامات المائية مع الحفاظ على جودة الفيديو</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>خيارات متعددة</h3>
+                        <p>طرق مختلفة للإزالة تناسب جميع أنواع العلامات المائية</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2025 AI Watermark Remover - جميع الحقوق محفوظة</p>
+            <p class="footer-note">تعمل الأداة بالكامل في المتصفح - خصوصية 100%</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>جاري تحميل المكتبات...</p>
+    </div>
+
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+    <script src="app.js"></script>
+    <script src="download_features.js"></script>
+</body>
+
+</html>
